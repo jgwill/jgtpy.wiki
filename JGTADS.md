@@ -39,7 +39,7 @@ It provides a customizable and reusable way to visualize technical analysis stud
 
 ----
 
-## example usage of the JGTADS module:
+## Example usage:
 
 ```python
 import JGTADS as ads

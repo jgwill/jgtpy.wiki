@@ -1,6 +1,3 @@
-Here is the code documentation for the JGTADS.py module:
-
-"""
 Module for plotting stock/forex chart data with Alligator indicators and signals.
 
 The module provides functions to:
@@ -39,4 +36,46 @@ The module relies on external dependencies like:
 - Logging for debug outputs
 
 It provides a customizable and reusable way to visualize technical analysis studies on stock/forex charts.
-"""
+
+----
+
+## example usage of the JGTADS module:
+
+```python
+import JGTADS as ads
+
+# Load sample data
+data = ads.load_sample_data() 
+
+# Configure chart style  
+cc = ads.JGTChartConfig()
+cc.set_default_style()
+
+# Plot chart
+fig, axes = ads.plot("EURUSD", "M15", nb_bar_on_chart=500, 
+                     recreate_data=False, show=True, cc=cc)
+
+# Or using alias function  
+fig, axes = ads.plotcdf(data, "EURUSD", "M15")
+
+# Save figure
+fig.savefig("chart.png")
+
+# Customize plot elements
+cc.fdb_signal_color = "green" 
+cc.ao_plot_type = "column"
+
+# Replot with updated config
+fig, axes = ads.plot("EURUSD", "M15", cc=cc)
+```
+
+This shows:
+
+- Loading sample data from the module 
+- Configuring visual style parameters
+- Plotting the chart for an instrument/period
+- Saving the figure
+- Customizing specific plot elements
+- Replotting with the new configuration
+
+
